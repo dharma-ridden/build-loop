@@ -8,7 +8,7 @@ description: "Use when converting an implementation plan into Linear issues and 
 Convert implementation plans into Linear projects and issues. This skill owns the issue-creation workflow and the shared conventions that all Linear skills follow.
 
 **Related skills:**
-- **linear-superpowers:linear-cycle** — Loop through issues and execute them
+- **build-loop:linear-cycle** — Loop through issues and execute them
 
 ## MCP Setup
 
@@ -23,7 +23,7 @@ digraph when_to_use {
     "Work through issues" [shape=box];
 
     "What do you need?" -> "Create issues from a plan" [label="have a plan"];
-    "What do you need?" -> "Work through issues" [label="linear-superpowers:linear-cycle"];
+    "What do you need?" -> "Work through issues" [label="build-loop:linear-cycle"];
 }
 ```
 

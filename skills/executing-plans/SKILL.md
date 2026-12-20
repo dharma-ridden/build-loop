@@ -11,7 +11,7 @@ Implement a single Linear issue in the current session. This is the non-subagent
 
 **Announce at start:** "I'm using the executing-plans skill to implement this Linear issue."
 
-**Note:** Tell your human partner that Superpowers works much better with access to subagents. If subagents are available, use linear-superpowers:subagent-driven-development instead.
+**Note:** Tell your human partner that Superpowers works much better with access to subagents. If subagents are available, use build-loop:subagent-driven-development instead.
 
 ## The Process
 
@@ -35,7 +35,7 @@ Create a branch from `main` named exactly as the issue's Linear branch name (`gi
 
 Implement the issue:
 1. Follow acceptance criteria as the spec
-2. Use TDD (linear-superpowers:test-driven-development)
+2. Use TDD (build-loop:test-driven-development)
 3. Run verifications as you go
 4. Commit with issue ID: `[CANTRIP-42] Add OAuth login flow`
 
@@ -78,6 +78,6 @@ Let the user know: *"CANTRIP-42 is ready for review: [PR link]."*
 ## Integration
 
 **Required workflow skills:**
-- **linear-superpowers:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
-- **linear-superpowers:linear-cowork** - Creates the Linear issues this skill implements
-- **linear-superpowers:linear-cycle** - Orchestrates working through multiple issues in sequence
+- **build-loop:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
+- **build-loop:linear-cowork** - Creates the Linear issues this skill implements
+- **build-loop:linear-cycle** - Orchestrates working through multiple issues in sequence

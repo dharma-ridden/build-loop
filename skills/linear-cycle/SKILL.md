@@ -71,7 +71,7 @@ Build Linear issue [ID]: [Title]. Nothing else.
 
 1. Read the issue, its acceptance criteria and its comments (the `## Research` comment holds the findings and spec).
 2. Switch from the branch this session started on to a new branch named exactly `[gitBranchName]`, cut from `main`.
-3. Build it with linear-superpowers:subagent-driven-development.
+3. Build it with build-loop:subagent-driven-development.
 4. Run the repo's checks until they pass.
 5. Run `/code-review medium` and fix the real findings.
 6. Push the branch and open a PR titled `[ID] [Title]`, with `gh api` (REST) if `gh pr` fails. No "Generated with Claude Code" line in the body.

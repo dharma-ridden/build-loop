@@ -4,6 +4,10 @@ TrueStrike's Claude Code plugin for planning and building Linear issues. It is a
 
 The Linear skills are being adapted to TrueStrike's standards in the Build loop project in Linear.
 
+## Install
+
+Add this repo as a marketplace in the claude.ai organization settings, synced from GitHub, and mark `build-loop` Required. It then loads in the desktop app, local sessions and cloud sessions, and new versions sync when `version` in `.claude-plugin/plugin.json` changes. Skills run as `build-loop:<skill>`.
+
 ## Prerequisites
 
 The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowork/setup-guide.md`.
@@ -15,7 +19,7 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 - **linear-cowork**: turns a plan into Linear issues, and holds the shared issue conventions.
 
 ### Development workflow
-- **grill-me** (`/grill-me`, from Matt Pocock's skills): starts a grilling session.
+- **grill-me** (`/build-loop:grill-me`, from Matt Pocock's skills): starts a grilling session.
 - **grilling**: interviews you in rounds until every decision in a plan is settled.
 - **brainstorming**: the research stage. Grills you, researches, recommends spikes and drafts acceptance criteria until an issue is ready for Todo.
 - **writing-plans**: writes a detailed implementation plan.
