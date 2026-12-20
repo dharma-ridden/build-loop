@@ -13,13 +13,13 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** This should be run in a dedicated worktree (created by brainstorming skill).
+**Context:** Run at build time, for an issue in Todo, in a dedicated worktree (linear-superpowers:using-git-worktrees). The issue's `## Research` comment holds the spec.
 
 **Post plans to:** a comment on the Linear issue the spec is on, headed `## Plan`. Never write the plan to a file in the repo.
 
 ## Scope Check
 
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+If the spec covers multiple independent subsystems, it should have been split during research (linear-superpowers:brainstorming). If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
 ## File Structure
 
@@ -124,7 +124,7 @@ While writing the plan, you will often discover work that falls outside the curr
 After completing each chunk of the plan:
 
 1. Dispatch plan-document-reviewer subagent (see plan-document-reviewer-prompt.md) for the current chunk
-   - Provide: chunk content, the spec comment from the issue
+   - Provide: chunk content, the `## Research` comment from the issue
 2. If ❌ Issues Found:
    - Fix the issues in the chunk
    - Re-dispatch reviewer for that chunk

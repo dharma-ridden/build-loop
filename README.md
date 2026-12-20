@@ -17,7 +17,7 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 ### Development workflow
 - **grill-me** (`/grill-me`, from Matt Pocock's skills): starts a grilling session.
 - **grilling**: interviews you in rounds until every decision in a plan is settled.
-- **brainstorming**: questions you to refine a design.
+- **brainstorming**: the research stage. Grills you, researches, recommends spikes and drafts acceptance criteria until an issue is ready for Todo.
 - **writing-plans**: writes a detailed implementation plan.
 - **executing-plans**: carries out a plan in batches with checkpoints.
 - **subagent-driven-development**: builds with subagents and a two-stage review.

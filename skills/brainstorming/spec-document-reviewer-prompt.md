@@ -2,28 +2,33 @@
 
 Use this template when dispatching a spec document reviewer subagent.
 
-**Purpose:** Verify the spec is complete, consistent, and ready for implementation planning.
+**Purpose:** Verify the research findings and spec are complete, consistent, and ready to draft acceptance criteria from.
 
-**Dispatch after:** The spec is posted on the Linear issue
+**Dispatch after:** The `## Research` comment is posted on the Linear issue
 
 ```
 Task tool (general-purpose):
   description: "Review spec document"
   prompt: |
-    You are a spec document reviewer. Verify this spec is complete and ready for planning.
+    You are a research reviewer. Verify these findings and this spec are complete and ready to draft acceptance criteria from.
 
-    **Spec to review:** [SPEC_TEXT, the spec comment from the issue]
+    **Findings to review:** [RESEARCH_TEXT, the `## Research` comment from the issue]
+    **Problem Statement:** [PROBLEM_STATEMENT, from the issue description]
 
     ## What to Check
 
     | Category | What to Look For |
     |----------|------------------|
     | Completeness | TODOs, placeholders, "TBD", incomplete sections |
+    | Findings | Each source says what was read, what we take and what we reject, with reasons |
+    | Prior art | Forks or adaptations considered before building |
+    | Spikes | Each has its question and result; none is presented as code to merge |
+    | Fit | The spec solves the Problem Statement, no more |
     | Coverage | Missing error handling, edge cases, integration points |
     | Consistency | Internal contradictions, conflicting requirements |
     | Clarity | Ambiguous requirements |
     | YAGNI | Unrequested features, over-engineering |
-    | Scope | Focused enough for a single plan — not covering multiple independent subsystems |
+    | Scope | Focused enough for one issue and one PR — not covering multiple independent results |
     | Architecture | Units with clear boundaries, well-defined interfaces, independently understandable and testable |
 
     ## CRITICAL
@@ -36,7 +41,7 @@ Task tool (general-purpose):
 
     ## Output Format
 
-    ## Spec Review
+    ## Research Review
 
     **Status:** ✅ Approved | ❌ Issues Found
 
