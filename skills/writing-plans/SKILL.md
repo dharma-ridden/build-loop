@@ -13,13 +13,13 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
-**Context:** Run at build time, for an issue in Todo, in a dedicated worktree (linear-superpowers:using-git-worktrees). The issue's `## Research` comment holds the spec.
+**Context:** Run at build time, for an issue in Todo, in a dedicated worktree (build-loop:using-git-worktrees). The issue's `## Research` comment holds the spec.
 
 **Post plans to:** a comment on the Linear issue the spec is on, headed `## Plan`. Never write the plan to a file in the repo.
 
 ## Scope Check
 
-If the spec covers multiple independent subsystems, it should have been split during research (linear-superpowers:brainstorming). If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+If the spec covers multiple independent subsystems, it should have been split during research (build-loop:brainstorming). If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
 
 ## File Structure
 
@@ -48,7 +48,7 @@ This structure informs the task decomposition. Each task should produce self-con
 ```markdown
 # [Feature Name] Implementation Plan
 
-> **For agentic workers:** REQUIRED: Use linear-superpowers:linear-cowork to create Linear issues from this plan. Code execution happens from individual Linear issues, not directly from this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED: Use build-loop:linear-cowork to create Linear issues from this plan. Code execution happens from individual Linear issues, not directly from this plan. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** [One sentence describing what this builds]
 
@@ -107,7 +107,7 @@ git commit -m "feat: add specific feature"
 While writing the plan, you will often discover work that falls outside the current scope — pre-existing bugs, tech debt, missing tests, improvements to adjacent systems, or future feature ideas.
 
 - Do NOT ignore or defer these silently. Create Linear backlog issues for each item using a Haiku subagent via the Linear MCP.
-- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see linear-superpowers:linear-cowork).
+- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see build-loop:linear-cowork).
 - Briefly mention to the user what you captured: *"I noticed X while planning — I've added a backlog issue for it."*
 - This ensures nothing discovered during planning is lost, even when it's not part of the current work.
 
@@ -144,6 +144,6 @@ After posting the plan:
 
 **"Plan complete and posted on CANTRIP-n."**
 
-Hand back to the building skill (linear-superpowers:subagent-driven-development or executing-plans) to build the issue on its branch.
+Hand back to the building skill (build-loop:subagent-driven-development or executing-plans) to build the issue on its branch.
 
-If the plan shows the issue is too large for one PR, do not build it: comment the proposed split on the issue and move it to **Backlog**. Only a split the founder approves becomes sub-issues (linear-superpowers:linear-cowork), each researched before it returns to Todo.
+If the plan shows the issue is too large for one PR, do not build it: comment the proposed split on the issue and move it to **Backlog**. Only a split the founder approves becomes sub-issues (build-loop:linear-cowork), each researched before it returns to Todo.

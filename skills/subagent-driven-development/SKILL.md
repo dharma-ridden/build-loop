@@ -17,10 +17,10 @@ digraph when_to_use {
     "Subagents available?" [shape=diamond];
     "subagent-driven-development" [shape=box style=filled fillcolor=lightgreen];
     "executing-plans" [shape=box];
-    "Create issues first (linear-superpowers:linear-cowork)" [shape=box];
+    "Create issues first (build-loop:linear-cowork)" [shape=box];
 
     "Have a Linear issue to implement?" -> "Subagents available?" [label="yes"];
-    "Have a Linear issue to implement?" -> "Create issues first (linear-superpowers:linear-cowork)" [label="no — need issues"];
+    "Have a Linear issue to implement?" -> "Create issues first (build-loop:linear-cowork)" [label="no — need issues"];
     "Subagents available?" -> "subagent-driven-development" [label="yes"];
     "Subagents available?" -> "executing-plans" [label="no"];
 }
@@ -94,7 +94,7 @@ Provide the implementer subagent with:
 - Acceptance criteria as the spec to implement against
 - Relevant codebase context (gathered via Explore subagent if needed)
 
-For multi-step work, write a plan first with linear-superpowers:writing-plans; it is posted on the issue.
+For multi-step work, write a plan first with build-loop:writing-plans; it is posted on the issue.
 
 ### Step 4: Two-Stage Review
 
@@ -175,13 +175,13 @@ Use the least powerful model that can handle each role:
 ## Integration
 
 **Required workflow skills:**
-- **linear-superpowers:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
-- **linear-superpowers:linear-cowork** - Creates the Linear issues this skill implements
-- **linear-superpowers:linear-cycle** - Orchestrates working through multiple issues in sequence
-- **linear-superpowers:requesting-code-review** - Code review template for reviewer subagents
+- **build-loop:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
+- **build-loop:linear-cowork** - Creates the Linear issues this skill implements
+- **build-loop:linear-cycle** - Orchestrates working through multiple issues in sequence
+- **build-loop:requesting-code-review** - Code review template for reviewer subagents
 
 **Subagents should use:**
-- **linear-superpowers:test-driven-development** - Subagents follow TDD for each task
+- **build-loop:test-driven-development** - Subagents follow TDD for each task
 
 **Alternative workflow:**
-- **linear-superpowers:executing-plans** - Use when subagents are not available
+- **build-loop:executing-plans** - Use when subagents are not available

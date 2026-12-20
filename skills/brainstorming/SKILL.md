@@ -19,8 +19,8 @@ Every issue goes through this process. A config change, a one-line fix, a fork o
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Read the issue** — its Problem Statement, project and relations. If there is no issue, create one in Backlog first (linear-superpowers:linear-cowork)
-2. **Grill** — invoke linear-superpowers:grilling until the founder confirms a shared understanding
+1. **Read the issue** — its Problem Statement, project and relations. If there is no issue, create one in Backlog first (build-loop:linear-cowork)
+2. **Grill** — invoke build-loop:grilling until the founder confirms a shared understanding
 3. **Research** — prior art, primary documentation, secondary documentation
 4. **Recommend spikes** — for founder approval or discussion; run only the approved ones
 5. **Offer visual companion** (if the design will involve visual questions) — its own message. See the Visual Companion section below.
@@ -33,7 +33,7 @@ You MUST create a task for each of these items and complete them in order:
 ```dot
 digraph research {
     "Read the issue" [shape=box];
-    "Grill (linear-superpowers:grilling)" [shape=box];
+    "Grill (build-loop:grilling)" [shape=box];
     "Research prior art and docs" [shape=box];
     "Recommend spikes" [shape=box];
     "Founder approves spikes?" [shape=diamond];
@@ -45,8 +45,8 @@ digraph research {
     "Founder approves criteria?" [shape=diamond];
     "Write criteria into issue, move to Todo" [shape=doublecircle];
 
-    "Read the issue" -> "Grill (linear-superpowers:grilling)";
-    "Grill (linear-superpowers:grilling)" -> "Research prior art and docs";
+    "Read the issue" -> "Grill (build-loop:grilling)";
+    "Grill (build-loop:grilling)" -> "Research prior art and docs";
     "Research prior art and docs" -> "Recommend spikes";
     "Recommend spikes" -> "Founder approves spikes?";
     "Founder approves spikes?" -> "Run approved spikes" [label="some or all"];
@@ -70,11 +70,11 @@ digraph research {
 
 - Read the issue from Linear: Problem Statement, project, parent, blocking relations, and any earlier comments
 - Check the project's prior-art document, if it has one
-- Before going further, assess scope: if the issue covers several independent results, propose splitting it into sibling issues or sub-issues (linear-superpowers:linear-cowork) and research the first one
+- Before going further, assess scope: if the issue covers several independent results, propose splitting it into sibling issues or sub-issues (build-loop:linear-cowork) and research the first one
 
 **Grilling:**
 
-- Invoke **linear-superpowers:grilling**. It asks in rounds, gives a recommended answer for each question, and looks facts up itself
+- Invoke **build-loop:grilling**. It asks in rounds, gives a recommended answer for each question, and looks facts up itself
 - Do not move on until the founder confirms a shared understanding
 
 **Researching:**
@@ -122,7 +122,7 @@ digraph research {
 
 - During brainstorming, you will often discover work that is related but out of scope for the current design — pre-existing bugs, tech debt, improvements to adjacent systems, ideas for future features.
 - Do NOT ignore or defer these silently. Create Linear backlog issues for each item using a Haiku subagent via the Linear MCP.
-- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see linear-superpowers:linear-cowork).
+- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see build-loop:linear-cowork).
 - Briefly mention to the user what you captured: *"I noticed X is also affected — I've added a backlog issue for it so it doesn't get lost."*
 - This ensures nothing discovered during brainstorming is lost, even if it's not part of the current work.
 
