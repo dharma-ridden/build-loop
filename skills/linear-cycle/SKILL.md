@@ -62,7 +62,7 @@ Start one cloud session per remaining issue, all in the same turn, in the repo's
 
 ### Step 5: Link and Report
 
-Comment each session's link on its issue. Tell the founder which issues started, which were moved to Backlog, and which are waiting on a blocker.
+Comment each session's link on its issue; if the host returns only an id at start, comment the id and the session's title. Tell the founder which issues started, which were moved to Backlog, and which are waiting on a blocker.
 
 ## Build Prompt
 
