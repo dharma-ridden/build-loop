@@ -12,7 +12,7 @@
 #                         Use 0.0.0.0 in remote/containerized environments.
 #   --url-host <host>     Hostname shown in returned URL JSON.
 #   --foreground          Run server in the current terminal (no backgrounding).
-#   --background          Force background mode (overrides Codex auto-foreground).
+#   --background          Run in the background (the default).
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
@@ -57,11 +57,6 @@ if [[ -z "$URL_HOST" ]]; then
   else
     URL_HOST="$BIND_HOST"
   fi
-fi
-
-# Codex environments may reap detached/background processes. Prefer foreground by default.
-if [[ -n "${CODEX_CI:-}" && "$FOREGROUND" != "true" && "$FORCE_BACKGROUND" != "true" ]]; then
-  FOREGROUND="true"
 fi
 
 # Generate unique session directory
