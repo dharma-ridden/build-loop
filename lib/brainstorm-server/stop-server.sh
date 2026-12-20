@@ -1,10 +1,4 @@
 #!/bin/bash
-# Stop the brainstorm server and clean up
-# Usage: stop-server.sh <screen_dir>
-#
-# Kills the server process. Only deletes session directory if it's
-# under /tmp (ephemeral). Persistent directories (.superpowers/) are
-# kept so mockups can be reviewed later.
 
 SCREEN_DIR="$1"
 
@@ -20,7 +14,6 @@ if [[ -f "$PID_FILE" ]]; then
   kill "$pid" 2>/dev/null
   rm -f "$PID_FILE" "${SCREEN_DIR}/.server.log"
 
-  # Only delete ephemeral /tmp directories
   if [[ "$SCREEN_DIR" == /tmp/* ]]; then
     rm -rf "$SCREEN_DIR"
   fi

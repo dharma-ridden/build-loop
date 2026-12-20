@@ -1,30 +1,21 @@
 digraph STYLE_GUIDE {
-    // The style guide for our process DSL, written in the DSL itself
 
-    // Node type examples with their shapes
     subgraph cluster_node_types {
         label="NODE TYPES AND SHAPES";
 
-        // Questions are diamonds
         "Is this a question?" [shape=diamond];
 
-        // Actions are boxes (default)
         "Take an action" [shape=box];
 
-        // Commands are plaintext
         "git commit -m 'msg'" [shape=plaintext];
 
-        // States are ellipses
         "Current state" [shape=ellipse];
 
-        // Warnings are octagons
         "STOP: Critical warning" [shape=octagon, style=filled, fillcolor=red, fontcolor=white];
 
-        // Entry/exit are double circles
         "Process starts" [shape=doublecircle];
         "Process complete" [shape=doublecircle];
 
-        // Examples of each
         "Is test passing?" [shape=diamond];
         "Write test first" [shape=box];
         "npm test" [shape=plaintext];
@@ -32,7 +23,6 @@ digraph STYLE_GUIDE {
         "NEVER use git add -A" [shape=octagon, style=filled, fillcolor=red, fontcolor=white];
     }
 
-    // Edge naming conventions
     subgraph cluster_edge_types {
         label="EDGE LABELS";
 
@@ -58,34 +48,28 @@ digraph STYLE_GUIDE {
         "Process A done" -> "Process B starts" [label="triggers", style=dotted];
     }
 
-    // Naming patterns
     subgraph cluster_naming_patterns {
         label="NAMING PATTERNS";
 
-        // Questions end with ?
         "Should I do X?";
         "Can this be Y?";
         "Is Z true?";
         "Have I done W?";
 
-        // Actions start with verb
         "Write the test";
         "Search for patterns";
         "Commit changes";
         "Ask for help";
 
-        // Commands are literal
         "grep -r 'pattern' .";
         "git status";
         "npm run build";
 
-        // States describe situation
         "Test is failing";
         "Build complete";
         "Stuck on error";
     }
 
-    // Process structure template
     subgraph cluster_structure {
         label="PROCESS STRUCTURE TEMPLATE";
 
@@ -108,7 +92,6 @@ digraph STYLE_GUIDE {
         "Alternative action" -> "Process complete";
     }
 
-    // When to use which shape
     subgraph cluster_shape_rules {
         label="WHEN TO USE EACH SHAPE";
 
@@ -144,11 +127,9 @@ digraph STYLE_GUIDE {
         "Is it a state?" -> "Default: use box" [label="no"];
     }
 
-    // Good vs bad examples
     subgraph cluster_examples {
         label="GOOD VS BAD EXAMPLES";
 
-        // Good: specific and shaped correctly
         "Test failed" [shape=ellipse];
         "Read error message" [shape=box];
         "Can reproduce?" [shape=diamond];
@@ -159,11 +140,10 @@ digraph STYLE_GUIDE {
         "Read error message" -> "Can reproduce?";
         "Can reproduce?" -> "git diff HEAD~1" [label="yes"];
 
-        // Bad: vague and wrong shapes
-        bad_1 [label="Something wrong", shape=box];  // Should be ellipse (state)
-        bad_2 [label="Fix it", shape=box];  // Too vague
-        bad_3 [label="Check", shape=box];  // Should be diamond
-        bad_4 [label="Run command", shape=box];  // Should be plaintext with actual command
+        bad_1 [label="Something wrong", shape=box];
+        bad_2 [label="Fix it", shape=box];
+        bad_3 [label="Check", shape=box];
+        bad_4 [label="Run command", shape=box];
 
         bad_1 -> bad_2;
         bad_2 -> bad_3;
