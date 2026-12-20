@@ -13,7 +13,7 @@ Build every unblocked Todo issue in a project in parallel: one cloud session per
 
 - Run in a session opened in the project's repo, on the founder's own request: a cloud session can only be started from the founder's turn, in the repo the session is opened in.
 - The host must offer a tool that starts cloud sessions (in the Claude desktop app: `start_session` with target `cloud`). If it doesn't, stop and tell the founder.
-- The repo has a cloud environment with its toolchain set up (for TrueStrike: `truestrike`).
+- The repo has a cloud environment whose setup script installs its toolchain and this plugin (for TrueStrike: `truestrike`).
 
 ## One Pass
 
@@ -58,7 +58,7 @@ Drop any issue blocked by an issue that is not Done. It stays in Todo; a later p
 
 ### Step 4: Start Builds
 
-Start one cloud session per remaining issue, all in the same turn, in the repo's cloud environment. Use the build prompt below, filled in for each issue. Do not wait for one to finish before starting the next.
+Start one cloud session per remaining issue, all in the same turn. Name the repo's environment on every start (for TrueStrike: `truestrike`); never rely on the default, which has neither the toolchain nor this plugin. If the environment can't be named or read, stop and tell the founder. Use the build prompt below, filled in for each issue. Do not wait for one to finish before starting the next.
 
 ### Step 5: Link and Report
 
@@ -95,7 +95,7 @@ If the issue is too large for one PR, or its acceptance criteria can't be met as
 |--------|------|
 | Start a pass | Founder asks, in a session opened in the repo |
 | Which issues | Todo, ready, no open blocker |
-| How | One cloud session per issue, all at once |
+| How | One cloud session per issue, all at once, in the named environment |
 | Incomplete or too large | Comment, move to Backlog |
 | Session ends at | Open PR, reviewed with `/code-review medium` |
 | Link | Session link commented on the issue |
