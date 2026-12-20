@@ -9,7 +9,6 @@ Convert implementation plans into Linear projects and issues. This skill owns th
 
 **Related skills:**
 - **linear-superpowers:linear-cycle** — Loop through issues and execute them
-- **linear-superpowers:linear-triage** — Process the triage queue via brainstorming
 
 ## MCP Setup
 
@@ -22,11 +21,9 @@ digraph when_to_use {
     "What do you need?" [shape=diamond];
     "Create issues from a plan" [shape=box style=filled fillcolor=lightgreen];
     "Work through issues" [shape=box];
-    "Process triage queue" [shape=box];
 
     "What do you need?" -> "Create issues from a plan" [label="have a plan"];
     "What do you need?" -> "Work through issues" [label="linear-superpowers:linear-cycle"];
-    "What do you need?" -> "Process triage queue" [label="linear-superpowers:linear-triage"];
 }
 ```
 

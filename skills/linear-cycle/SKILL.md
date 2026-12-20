@@ -1,6 +1,6 @@
 ---
 name: linear-cycle
-description: "Use when the user wants to work through multiple Linear issues in sequence. Loops through fully spec'd Todo issues by priority, executing each one and flagging incomplete issues for triage."
+description: "Use when the user wants to work through multiple Linear issues in sequence. Loops through fully spec'd Todo issues by priority, executing each one and moving incomplete issues back to Backlog."
 ---
 
 # Linear Cycle
@@ -15,9 +15,6 @@ Work through Linear issues in a continuous loop. Pull the highest-priority fully
 digraph cycle {
     rankdir=TB;
 
-    "Haiku: Check triage queue" [shape=box];
-    "Triage empty?" [shape=diamond];
-    "Invoke linear-triage" [shape=box];
     "Haiku: List active projects" [shape=box];
     "Haiku: Pull next Todo issue by priority" [shape=box];
     "Any issues left?" [shape=diamond];
@@ -29,10 +26,6 @@ digraph cycle {
     "Execute issue" [shape=box];
     "Done — pull next" [shape=box];
 
-    "Haiku: Check triage queue" -> "Triage empty?";
-    "Triage empty?" -> "Haiku: List active projects" [label="yes"];
-    "Triage empty?" -> "Invoke linear-triage" [label="no"];
-    "Invoke linear-triage" -> "Haiku: List active projects";
     "Haiku: List active projects" -> "Haiku: Pull next Todo issue by priority";
     "Haiku: Pull next Todo issue by priority" -> "Any issues left?";
     "Any issues left?" -> "Sprint complete" [label="no"];
@@ -50,11 +43,7 @@ digraph cycle {
 
 ## Step-by-Step
 
-### Step 1: Clear Triage First
-
-Dispatch a Haiku subagent to check the team's triage queue. If items exist, invoke **linear-superpowers:linear-triage** to process them before starting the cycle. The cycle does not begin until triage is empty.
-
-### Step 2: Review Active Projects
+### Step 1: Review Active Projects
 
 Dispatch a Haiku subagent to list active Linear projects. This informs priority decisions throughout the cycle:
 
@@ -63,11 +52,11 @@ Dispatch a Haiku subagent to list active Linear projects. This informs priority 
 
 Keep project context in mind for the entire cycle, not just the first issue.
 
-### Step 3: Pull Next Issue
+### Step 2: Pull Next Issue
 
 Dispatch a Haiku subagent to get the highest-priority **Todo** issue, factoring in project context. If no Todo issues remain, the cycle is complete.
 
-### Step 4: Spec Check
+### Step 3: Spec Check
 
 Before executing, verify the issue is fully spec'd. A fully spec'd issue has:
 
@@ -79,10 +68,10 @@ Before executing, verify the issue is fully spec'd. A fully spec'd issue has:
 1. Add a `needs-spec` label (or equivalent) via Haiku subagent
 2. Add a comment: *"Flagged during cycle — missing [Background/Acceptance Criteria/specific criteria]. Needs brainstorming before implementation."*
 3. Move to **Backlog** status (it's not ready for Todo)
-4. Tell the user: *"ONE-42 is missing acceptance criteria — flagged for triage. Moving to next issue."*
-5. Pull the next issue (Step 3)
+4. Tell the user: *"ONE-42 is missing acceptance criteria — moved back to Backlog. Moving to next issue."*
+5. Pull the next issue (Step 2)
 
-### Step 5: Size Check
+### Step 4: Size Check
 
 Assess whether the issue is right-sized (single branch/PR, clear scope).
 
@@ -90,9 +79,9 @@ Assess whether the issue is right-sized (single branch/PR, clear scope).
 1. Invoke **linear-superpowers:brainstorming** to design the decomposition
 2. Create sub-issues in Linear via **linear-superpowers:linear-cowork** (Part 2)
 3. Update the parent issue to reference sub-issues
-4. Pull the next issue (Step 3) — the sub-issues are now in the queue
+4. Pull the next issue (Step 2) — the sub-issues are now in the queue
 
-### Step 6: Execute
+### Step 5: Execute
 
 Hand off to:
 - **linear-superpowers:subagent-driven-development** (if subagents available)
@@ -100,9 +89,9 @@ Hand off to:
 
 One issue = one branch = one PR.
 
-### Step 7: Pull Next
+### Step 6: Pull Next
 
-After execution completes and the issue is marked Done, return to **Step 3** and pull the next highest-priority issue.
+After execution completes and the issue is marked Done, return to **Step 2** and pull the next highest-priority issue.
 
 Continue until:
 - No more Todo issues remain
@@ -140,14 +129,12 @@ If any required element is missing, the issue is **not ready** and gets flagged.
 - Execute an issue that's missing acceptance criteria
 - Block the cycle waiting for a spec — flag and skip
 - Combine multiple issues into one branch
-- Skip triage at the start of a cycle
 - Ignore project context when prioritizing
 
 ## Quick Reference
 
 | Action | Rule |
 |--------|------|
-| Start cycle | Clear triage first via linear-triage |
 | Pull order | Priority, then project context, then age |
 | Incomplete issue | Flag with `needs-spec`, move to Backlog, skip |
 | Large issue | Decompose via brainstorming, create sub-issues |
