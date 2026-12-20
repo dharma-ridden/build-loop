@@ -27,6 +27,9 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 - **subagent-driven-development**: builds with subagents and a two-stage review.
 - **dispatching-parallel-agents**: runs independent subagents at once.
 
+### Design
+- **design-mock**: takes a page from idea to a build-ready mock in Paper, in six steps with three founder gates. Needs the Paper Desktop plugin and Impeccable installed, and a `DESIGN.md` at the repo root.
+
 ### Testing and debugging
 - **test-driven-development**: red, green, refactor.
 - **systematic-debugging**: finds the root cause in four phases.
