@@ -140,16 +140,10 @@ After completing each chunk of the plan:
 
 ## Execution Handoff
 
-After saving the plan:
+After posting the plan:
 
-**"Plan complete and posted on CANTRIP-n. Creating Linear issues now."**
+**"Plan complete and posted on CANTRIP-n."**
 
-**REQUIRED:** Use linear-superpowers:linear-cowork to convert plan tasks into Linear issues.
+Hand back to the building skill (linear-superpowers:subagent-driven-development or executing-plans) to build the issue on its branch.
 
-Linear is the source of truth. Plans ALWAYS flow through Linear before code is written:
-
-```
-writing-plans → linear-cowork → Linear issues → (later) code execution from issues
-```
-
-Do NOT offer to execute code directly from the plan. Do NOT invoke subagent-driven-development or executing-plans from here. Code execution happens later, driven by individual Linear issues — one issue per branch/PR.
+If the plan shows the issue is too large for one PR, do not build it: comment the proposed split on the issue and move it to **Backlog**. Only a split the founder approves becomes sub-issues (linear-superpowers:linear-cowork), each researched before it returns to Todo.

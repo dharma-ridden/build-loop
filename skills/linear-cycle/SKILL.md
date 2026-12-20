@@ -1,138 +1,102 @@
 ---
 name: linear-cycle
-description: "Use when the user wants to work through multiple Linear issues in sequence. Loops through fully spec'd Todo issues by priority, executing each one and moving incomplete issues back to Backlog."
+description: "Use when the founder asks to build a project's Todo issues. Starts one cloud session per unblocked Todo issue, all at once; each builds its issue and stops at an open, reviewed PR."
 ---
 
 # Linear Cycle
 
-Work through Linear issues in a continuous loop. Pull the highest-priority fully spec'd issue, execute it, then pull the next one. Issues that are missing details get flagged and skipped — never block the cycle on an incomplete issue.
+Build every unblocked Todo issue in a project in parallel: one cloud session per issue, each ending at an open PR reviewed with `/code-review medium`. Nothing merges without the founder.
 
-**Announce at start:** "I'm using the linear-cycle skill to work through Linear issues."
+**Announce at start:** "I'm using the linear-cycle skill to start builds for [project]'s Todo issues."
 
-## The Loop
+## Requirements
+
+- Run in a session opened in the project's repo, on the founder's own request: a cloud session can only be started from the founder's turn, in the repo the session is opened in.
+- The host must offer a tool that starts cloud sessions (in the Claude desktop app: `start_session` with target `cloud`). If it doesn't, stop and tell the founder.
+- The repo has a cloud environment with its toolchain set up (for TrueStrike: `truestrike`).
+
+## One Pass
 
 ```dot
-digraph cycle {
+digraph pass {
     rankdir=TB;
 
-    "Haiku: List active projects" [shape=box];
-    "Haiku: Pull next Todo issue by priority" [shape=box];
-    "Any issues left?" [shape=diamond];
-    "Sprint complete" [shape=box style=filled fillcolor=lightgreen];
-    "Fully spec'd?" [shape=diamond];
-    "Flag issue, skip to next" [shape=box];
-    "Issue too large?" [shape=diamond];
-    "Decompose via brainstorming\nthen create sub-issues" [shape=box];
-    "Execute issue" [shape=box];
-    "Done — pull next" [shape=box];
+    "List the project's Todo issues" [shape=box];
+    "Ready check" [shape=diamond];
+    "Comment, move to Backlog" [shape=box];
+    "Open blocker?" [shape=diamond];
+    "Leave in Todo for a later pass" [shape=box];
+    "Start one cloud session per issue, all at once" [shape=box];
+    "Comment each session's link on its issue" [shape=box];
+    "Report to the founder" [shape=doublecircle];
 
-    "Haiku: List active projects" -> "Haiku: Pull next Todo issue by priority";
-    "Haiku: Pull next Todo issue by priority" -> "Any issues left?";
-    "Any issues left?" -> "Sprint complete" [label="no"];
-    "Any issues left?" -> "Fully spec'd?" [label="yes"];
-    "Fully spec'd?" -> "Flag issue, skip to next" [label="no"];
-    "Flag issue, skip to next" -> "Haiku: Pull next Todo issue by priority";
-    "Fully spec'd?" -> "Issue too large?" [label="yes"];
-    "Issue too large?" -> "Decompose via brainstorming\nthen create sub-issues" [label="yes"];
-    "Decompose via brainstorming\nthen create sub-issues" -> "Haiku: Pull next Todo issue by priority";
-    "Issue too large?" -> "Execute issue" [label="no — right-sized"];
-    "Execute issue" -> "Done — pull next";
-    "Done — pull next" -> "Haiku: Pull next Todo issue by priority";
+    "List the project's Todo issues" -> "Ready check";
+    "Ready check" -> "Comment, move to Backlog" [label="not ready"];
+    "Ready check" -> "Open blocker?" [label="ready"];
+    "Open blocker?" -> "Leave in Todo for a later pass" [label="yes"];
+    "Open blocker?" -> "Start one cloud session per issue, all at once" [label="no"];
+    "Start one cloud session per issue, all at once" -> "Comment each session's link on its issue";
+    "Comment each session's link on its issue" -> "Report to the founder";
 }
 ```
 
-## Step-by-Step
+### Step 1: List Todo Issues
 
-### Step 1: Review Active Projects
+Dispatch a Haiku subagent to list the project's **Todo** issues with their description, `gitBranchName` and relations (`get_issue` with `includeRelations`). Skip issues that already have an open PR or a linked build session.
 
-Dispatch a Haiku subagent to list active Linear projects. This informs priority decisions throughout the cycle:
+### Step 2: Ready Check
 
-- Issues in **in-progress projects** get a priority boost
-- Within the same priority level, prefer issues that unblock other work
+A ready issue has a **Problem Statement** and **Acceptance Criteria** with specific, testable items.
 
-Keep project context in mind for the entire cycle, not just the first issue.
+**If not ready:**
+1. Comment: *"Flagged during cycle — missing [Problem Statement/Acceptance Criteria]. Needs research before building."*
+2. Move it to **Backlog**
 
-### Step 2: Pull Next Issue
+### Step 3: Drop Blocked Issues
 
-Dispatch a Haiku subagent to get the highest-priority **Todo** issue, factoring in project context. If no Todo issues remain, the cycle is complete.
+Drop any issue blocked by an issue that is not Done. It stays in Todo; a later pass picks it up once its blocker merges.
 
-### Step 3: Spec Check
+### Step 4: Start Builds
 
-Before executing, verify the issue is fully spec'd. A fully spec'd issue has:
+Start one cloud session per remaining issue, all in the same turn, in the repo's cloud environment. Use the build prompt below, filled in for each issue. Do not wait for one to finish before starting the next.
 
-- A **Problem Statement**
-- **Acceptance Criteria** with specific, testable items, written from the research on the issue
+### Step 5: Link and Report
 
-**If incomplete:** Flag the issue and skip it:
-1. Add a comment: *"Flagged during cycle — missing [Problem Statement/Acceptance Criteria/specific criteria]. Needs research before implementation."*
-2. Move to **Backlog** status (it's not ready for Todo)
-3. Tell the user: *"CANTRIP-42 is missing acceptance criteria — moved back to Backlog. Moving to next issue."*
-4. Pull the next issue (Step 2)
+Comment each session's link on its issue. Tell the founder which issues started, which were moved to Backlog, and which are waiting on a blocker.
 
-### Step 4: Size Check
+## Build Prompt
 
-Assess whether the issue is right-sized (single branch/PR, clear scope).
+```
+Build Linear issue [ID]: [Title]. Nothing else.
 
-**If too large:**
-1. Invoke **linear-superpowers:brainstorming** to design the decomposition
-2. Create sub-issues in Linear via **linear-superpowers:linear-cowork** (Part 2)
-3. Update the parent issue to reference sub-issues
-4. Pull the next issue (Step 2) — the sub-issues are now in the queue
+1. Read the issue, its acceptance criteria and its comments (the `## Research` comment holds the findings and spec).
+2. Switch from the branch this session started on to a new branch named exactly `[gitBranchName]`, cut from `main`.
+3. Build it with linear-superpowers:subagent-driven-development.
+4. Run the repo's checks until they pass.
+5. Run `/code-review medium` and fix the real findings.
+6. Push the branch and open a PR titled `[ID] [Title]`, with `gh api` (REST) if `gh pr` fails. No "Generated with Claude Code" line in the body.
+7. Stop at the open PR. Never merge.
 
-### Step 5: Execute
-
-Hand off to:
-- **linear-superpowers:subagent-driven-development** (if subagents available)
-- **linear-superpowers:executing-plans** (if no subagents)
-
-One issue = one branch = one PR.
-
-### Step 6: Pull Next
-
-After execution completes and the issue is marked Done, return to **Step 2** and pull the next highest-priority issue.
-
-Continue until:
-- No more Todo issues remain
-- The user says to stop
-
-## Priority Order
-
-Issues are pulled in strict priority order:
-
-1. **Urgent (1)** — Always first
-2. **High (2)** — Blocks other work
-3. **Medium (3)** — Standard work
-4. **Low (4)** — Nice-to-have
-
-Within the same priority level:
-- Issues in **in-progress projects** come first
-- Issues that **unblock other issues** come first
-- Otherwise, oldest first
-
-## What Makes an Issue "Fully Spec'd"
-
-| Element | Required | What to check |
-|---------|----------|---------------|
-| Problem Statement | Non-empty section | Says what is wrong or missing |
-| Acceptance Criteria | 1+ testable items | Each criterion is specific and verifiable |
-
-If any required element is missing, the issue is **not ready** and gets flagged.
+If the issue is too large for one PR, or its acceptance criteria can't be met as written, comment why on the issue, move it to Backlog, and stop.
+```
 
 ## Red Flags
 
 **Never:**
-- Execute an issue that's missing acceptance criteria
-- Block the cycle waiting for a spec — flag and skip
-- Combine multiple issues into one branch
-- Ignore project context when prioritizing
+- Start a build for an issue that isn't ready or is blocked
+- Build more than one issue in a session, or combine issues in one PR
+- Merge, or ask a session to merge
+- Run research from the cycle: an issue that needs research goes back to Backlog
+- Order work by priority
 
 ## Quick Reference
 
 | Action | Rule |
 |--------|------|
-| Pull order | Priority, then project context, then age |
-| Incomplete issue | Comment, move to Backlog, skip |
-| Large issue | Decompose via brainstorming, create sub-issues |
-| Execute | One issue per branch per PR |
-| After each issue | Pull next by priority |
-| Stop when | No Todo issues left or user says stop |
+| Start a pass | Founder asks, in a session opened in the repo |
+| Which issues | Todo, ready, no open blocker |
+| How | One cloud session per issue, all at once |
+| Incomplete or too large | Comment, move to Backlog |
+| Session ends at | Open PR, reviewed with `/code-review medium` |
+| Link | Session link commented on the issue |
+| Merge | Only the founder |
