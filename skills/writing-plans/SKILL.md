@@ -124,7 +124,7 @@ While writing the plan, you will often discover work that falls outside the curr
 After completing each chunk of the plan:
 
 1. Dispatch plan-document-reviewer subagent (see plan-document-reviewer-prompt.md) for the current chunk
-   - Provide: chunk content, the spec comment from the issue
+   - Provide: chunk content, the `## Research` comment from the issue
 2. If ❌ Issues Found:
    - Fix the issues in the chunk
    - Re-dispatch reviewer for that chunk

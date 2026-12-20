@@ -13,7 +13,7 @@ Task tool (general-purpose):
     You are a plan document reviewer. Verify this plan chunk is complete and ready for implementation.
 
     **Plan chunk to review:** [PLAN_CHUNK_TEXT] - Chunk N only
-    **Spec for reference:** [SPEC_TEXT, the spec comment from the issue]
+    **Spec for reference:** [SPEC_TEXT, the `## Research` comment from the issue]
 
     ## What to Check
 
