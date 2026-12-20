@@ -33,7 +33,6 @@ digraph process {
     rankdir=TB;
 
     "Haiku: Read Linear issue (title, description, acceptance criteria)" [shape=box];
-    "Update issue status to In Progress" [shape=box];
     "Create branch from the issue's Linear branch name" [shape=box];
 
     subgraph cluster_implementation {
@@ -50,11 +49,10 @@ digraph process {
         "Implementer subagent fixes quality issues" [shape=box];
     }
 
-    "Haiku: Update issue status to Done" [shape=box];
-    "Use linear-superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
+    "Run /code-review medium, fix real findings" [shape=box];
+    "Open PR, stop" [shape=box style=filled fillcolor=lightgreen];
 
-    "Haiku: Read Linear issue (title, description, acceptance criteria)" -> "Update issue status to In Progress";
-    "Update issue status to In Progress" -> "Create branch from the issue's Linear branch name";
+    "Haiku: Read Linear issue (title, description, acceptance criteria)" -> "Create branch from the issue's Linear branch name";
     "Create branch from the issue's Linear branch name" -> "Dispatch implementer subagent (./implementer-prompt.md)";
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer subagent asks questions?";
     "Implementer subagent asks questions?" -> "Answer questions, provide context" [label="yes"];
@@ -68,8 +66,8 @@ digraph process {
     "Dispatch code quality reviewer subagent (./code-quality-reviewer-prompt.md)" -> "Code quality reviewer approves?";
     "Code quality reviewer approves?" -> "Implementer subagent fixes quality issues" [label="no"];
     "Implementer subagent fixes quality issues" -> "Dispatch code quality reviewer subagent (./code-quality-reviewer-prompt.md)" [label="re-review"];
-    "Code quality reviewer approves?" -> "Haiku: Update issue status to Done" [label="yes"];
-    "Haiku: Update issue status to Done" -> "Use linear-superpowers:finishing-a-development-branch";
+    "Code quality reviewer approves?" -> "Run /code-review medium, fix real findings" [label="yes"];
+    "Run /code-review medium, fix real findings" -> "Open PR, stop";
 }
 ```
 
@@ -83,22 +81,22 @@ Dispatch a Haiku subagent to read the issue from Linear:
 
 The issue's **Acceptance Criteria** are the spec for the implementer. Do NOT read from a plan file — the Linear issue is the source of truth.
 
-### Step 2: Update Status to In Progress
+Linear's git automation moves the issue to In Progress when the branch is pushed, and to Done when the PR merges. Never set either by hand.
 
-Use a Haiku subagent to update the issue status to **In Progress**.
+### Step 2: Create Branch
 
-### Step 3: Create Branch
+Create a branch from `main` named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
 
-Create a branch named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
-
-### Step 4: Dispatch Implementer
+### Step 3: Dispatch Implementer
 
 Provide the implementer subagent with:
 - The full issue title and description (from Linear, not a plan file)
 - Acceptance criteria as the spec to implement against
 - Relevant codebase context (gathered via Explore subagent if needed)
 
-### Step 5: Two-Stage Review
+For multi-step work, write a plan first with linear-superpowers:writing-plans; it is posted on the issue.
+
+### Step 4: Two-Stage Review
 
 After implementation:
 1. **Spec compliance review** — does the code satisfy every acceptance criterion from the issue?
@@ -106,19 +104,17 @@ After implementation:
 
 Review loops until both pass.
 
-### Step 6: Update Issue to Done
+### Step 5: Code Review
 
-Use a Haiku subagent to update the issue status to **Done**.
+Run the repo's checks, then `/code-review medium`. Fix the real findings.
 
-### Step 7: Finish Branch
+### Step 6: Open the PR
 
-Use linear-superpowers:finishing-a-development-branch to create the PR.
-
-Include the issue ID in the PR title: `[CANTRIP-42] Add OAuth login flow`
+Push the branch and open a PR titled `[CANTRIP-42] Issue title`, with `gh api` (REST) where `gh pr` is unavailable. No "Generated with Claude Code" line in the body. Stop there: never merge; the founder merges.
 
 ### After Completion
 
-Let the user know: *"Issue CANTRIP-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
+Let the user know: *"CANTRIP-42 is ready for review: [PR link]."*
 
 ## Model Selection
 
@@ -183,7 +179,6 @@ Use the least powerful model that can handle each role:
 - **linear-superpowers:linear-cowork** - Creates the Linear issues this skill implements
 - **linear-superpowers:linear-cycle** - Orchestrates working through multiple issues in sequence
 - **linear-superpowers:requesting-code-review** - Code review template for reviewer subagents
-- **linear-superpowers:finishing-a-development-branch** - Complete development, create PR
 
 **Subagents should use:**
 - **linear-superpowers:test-driven-development** - Subagents follow TDD for each task

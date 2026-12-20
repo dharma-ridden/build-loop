@@ -11,7 +11,7 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 ## Skills
 
 ### Linear
-- **linear-cycle**: works through Todo issues one after another.
+- **linear-cycle**: starts one cloud session per unblocked Todo issue, each ending at a reviewed PR.
 - **linear-cowork**: turns a plan into Linear issues, and holds the shared issue conventions.
 
 ### Development workflow

@@ -25,15 +25,13 @@ The issue's **Acceptance Criteria** are the spec. Do NOT read from a plan file â
 
 If concerns: Raise them with your human partner before starting.
 
-### Step 2: Update Status to In Progress
+Linear's git automation moves the issue to In Progress and Done. Never set either by hand.
 
-Update the issue status to **In Progress** via Linear MCP.
+### Step 2: Create Branch
 
-### Step 3: Create Branch
+Create a branch from `main` named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
 
-Create a branch named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
-
-### Step 4: Execute
+### Step 3: Execute
 
 Implement the issue:
 1. Follow acceptance criteria as the spec
@@ -41,25 +39,21 @@ Implement the issue:
 3. Run verifications as you go
 4. Commit with issue ID: `[CANTRIP-42] Add OAuth login flow`
 
-### Step 5: Update Issue to Done
+### Step 4: Review and Open the PR
 
-Update the issue status to **Done** via Linear MCP.
-
-### Step 6: Complete Development
-
-- **REQUIRED:** Use linear-superpowers:finishing-a-development-branch
-- Follow that skill to verify tests, create PR
-- PR title: `[CANTRIP-42] Issue title`
+- Run the repo's checks, then `/code-review medium`, and fix the real findings
+- Push and open a PR titled `[CANTRIP-42] Issue title`, with `gh api` (REST) where `gh pr` is unavailable, and no "Generated with Claude Code" line
+- Stop at the open PR: never merge
 
 ### After Completion
 
-Let the user know: *"Issue CANTRIP-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
+Let the user know: *"CANTRIP-42 is ready for review: [PR link]."*
 
 ## Branch and PR Conventions
 
 **One issue = one branch = one PR.** Never combine multiple issues into a single branch.
 
-- Branch name: `{type}/ISSUE-ID-short-description`
+- Branch name: the issue's Linear branch name (`gitBranchName`)
 - Commit messages: `[ISSUE-ID] description`
 - PR title: `[ISSUE-ID] Issue title`
 
@@ -87,4 +81,3 @@ Let the user know: *"Issue CANTRIP-42 is done. Use linear-superpowers:linear-cyc
 - **linear-superpowers:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
 - **linear-superpowers:linear-cowork** - Creates the Linear issues this skill implements
 - **linear-superpowers:linear-cycle** - Orchestrates working through multiple issues in sequence
-- **linear-superpowers:finishing-a-development-branch** - Complete development after implementation
