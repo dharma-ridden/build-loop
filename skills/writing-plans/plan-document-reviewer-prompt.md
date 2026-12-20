@@ -12,8 +12,8 @@ Task tool (general-purpose):
   prompt: |
     You are a plan document reviewer. Verify this plan chunk is complete and ready for implementation.
 
-    **Plan chunk to review:** [PLAN_FILE_PATH] - Chunk N only
-    **Spec for reference:** [SPEC_FILE_PATH]
+    **Plan chunk to review:** [PLAN_CHUNK_TEXT] - Chunk N only
+    **Spec for reference:** [SPEC_TEXT, the spec comment from the issue]
 
     ## What to Check
 

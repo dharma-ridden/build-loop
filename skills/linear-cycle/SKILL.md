@@ -60,16 +60,14 @@ Dispatch a Haiku subagent to get the highest-priority **Todo** issue, factoring 
 
 Before executing, verify the issue is fully spec'd. A fully spec'd issue has:
 
-- A clear title with `[Type]` prefix
-- A **Background** section explaining context
-- **Acceptance Criteria** with specific, testable items
+- A **Problem Statement**
+- **Acceptance Criteria** with specific, testable items, written from the research on the issue
 
 **If incomplete:** Flag the issue and skip it:
-1. Add a `needs-spec` label (or equivalent) via Haiku subagent
-2. Add a comment: *"Flagged during cycle — missing [Background/Acceptance Criteria/specific criteria]. Needs brainstorming before implementation."*
-3. Move to **Backlog** status (it's not ready for Todo)
-4. Tell the user: *"ONE-42 is missing acceptance criteria — moved back to Backlog. Moving to next issue."*
-5. Pull the next issue (Step 2)
+1. Add a comment: *"Flagged during cycle — missing [Problem Statement/Acceptance Criteria/specific criteria]. Needs research before implementation."*
+2. Move to **Backlog** status (it's not ready for Todo)
+3. Tell the user: *"CANTRIP-42 is missing acceptance criteria — moved back to Backlog. Moving to next issue."*
+4. Pull the next issue (Step 2)
 
 ### Step 4: Size Check
 
@@ -115,11 +113,8 @@ Within the same priority level:
 
 | Element | Required | What to check |
 |---------|----------|---------------|
-| Title | `[Type] description` | Has bracket prefix, descriptive |
-| Background | Non-empty section | Explains why the issue exists |
+| Problem Statement | Non-empty section | Says what is wrong or missing |
 | Acceptance Criteria | 1+ testable items | Each criterion is specific and verifiable |
-| Labels | At least one | Feature / Bug / Improvement |
-| Priority | Set | Not "No priority" |
 
 If any required element is missing, the issue is **not ready** and gets flagged.
 
@@ -136,7 +131,7 @@ If any required element is missing, the issue is **not ready** and gets flagged.
 | Action | Rule |
 |--------|------|
 | Pull order | Priority, then project context, then age |
-| Incomplete issue | Flag with `needs-spec`, move to Backlog, skip |
+| Incomplete issue | Comment, move to Backlog, skip |
 | Large issue | Decompose via brainstorming, create sub-issues |
 | Execute | One issue per branch per PR |
 | After each issue | Pull next by priority |

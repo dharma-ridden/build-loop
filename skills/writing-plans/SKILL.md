@@ -15,8 +15,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 **Context:** This should be run in a dedicated worktree (created by brainstorming skill).
 
-**Save plans to:** `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`
-- (User preferences for plan location override this default)
+**Post plans to:** a comment on the Linear issue the spec is on, headed `## Plan`. Never write the plan to a file in the repo.
 
 ## Scope Check
 
@@ -108,7 +107,7 @@ git commit -m "feat: add specific feature"
 While writing the plan, you will often discover work that falls outside the current scope — pre-existing bugs, tech debt, missing tests, improvements to adjacent systems, or future feature ideas.
 
 - Do NOT ignore or defer these silently. Create Linear backlog issues for each item using a Haiku subagent via the Linear MCP.
-- Use issue type `[Chore]`, `[Bug]`, or `[Feature]` as appropriate. Set status to **Backlog** (not Todo — these are unplanned). Set priority to **Low (4)** unless the discovery suggests otherwise.
+- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see linear-superpowers:linear-cowork).
 - Briefly mention to the user what you captured: *"I noticed X while planning — I've added a backlog issue for it."*
 - This ensures nothing discovered during planning is lost, even when it's not part of the current work.
 
@@ -125,7 +124,7 @@ While writing the plan, you will often discover work that falls outside the curr
 After completing each chunk of the plan:
 
 1. Dispatch plan-document-reviewer subagent (see plan-document-reviewer-prompt.md) for the current chunk
-   - Provide: chunk content, path to spec document
+   - Provide: chunk content, the spec comment from the issue
 2. If ❌ Issues Found:
    - Fix the issues in the chunk
    - Re-dispatch reviewer for that chunk
@@ -143,7 +142,7 @@ After completing each chunk of the plan:
 
 After saving the plan:
 
-**"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Creating Linear issues now."**
+**"Plan complete and posted on CANTRIP-n. Creating Linear issues now."**
 
 **REQUIRED:** Use linear-superpowers:linear-cowork to convert plan tasks into Linear issues.
 

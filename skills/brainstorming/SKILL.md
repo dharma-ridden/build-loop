@@ -26,7 +26,7 @@ You MUST create a task for each of these items and complete them in order:
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
+6. **Post the spec** — as a comment on the Linear issue
 7. **Transition to implementation** — invoke writing-plans skill to create implementation plan
 
 ## Process Flow
@@ -40,7 +40,7 @@ digraph brainstorming {
     "Propose 2-3 approaches" [shape=box];
     "Present design sections" [shape=box];
     "User approves design?" [shape=diamond];
-    "Write design doc" [shape=box];
+    "Post spec on the issue" [shape=box];
     "Invoke writing-plans skill" [shape=doublecircle];
 
     "Explore project context" -> "Visual questions ahead?";
@@ -51,8 +51,8 @@ digraph brainstorming {
     "Propose 2-3 approaches" -> "Present design sections";
     "Present design sections" -> "User approves design?";
     "User approves design?" -> "Present design sections" [label="no, revise"];
-    "User approves design?" -> "Write design doc" [label="yes"];
-    "Write design doc" -> "Invoke writing-plans skill";
+    "User approves design?" -> "Post spec on the issue" [label="yes"];
+    "Post spec on the issue" -> "Invoke writing-plans skill";
 }
 ```
 
@@ -101,7 +101,7 @@ digraph brainstorming {
 
 - During brainstorming, you will often discover work that is related but out of scope for the current design — pre-existing bugs, tech debt, improvements to adjacent systems, ideas for future features.
 - Do NOT ignore or defer these silently. Create Linear backlog issues for each item using a Haiku subagent via the Linear MCP.
-- Use issue type `[Chore]`, `[Bug]`, or `[Feature]` as appropriate. Set status to **Backlog** (not Todo — these are unplanned). Set priority to **Low (4)** unless the discovery suggests otherwise.
+- Give each a plain title and a Problem Statement, in **Backlog**, in the matching `<Name> maintenance` project. Set no labels or priority (see linear-superpowers:linear-cowork).
 - Briefly mention to the user what you captured: *"I noticed X is also affected — I've added a backlog issue for it so it doesn't get lost."*
 - This ensures nothing discovered during brainstorming is lost, even if it's not part of the current work.
 
@@ -109,13 +109,13 @@ digraph brainstorming {
 
 **Documentation:**
 
-- Write the validated design (spec) to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
-  - (User preferences for spec location override this default)
+- Post the validated design (spec) as a comment on the Linear issue, headed `## Spec`
+  - If the work has no issue yet, create one in Backlog first (linear-superpowers:linear-cowork)
 - Use elements-of-style:writing-clearly-and-concisely skill if available
-- Commit the design document to git
+- Never write it to a file in the repo
 
 **Spec Review Loop:**
-After writing the spec document:
+After posting the spec:
 
 1. Dispatch spec-document-reviewer subagent (see spec-document-reviewer-prompt.md)
 2. If Issues Found: fix, re-dispatch, repeat until Approved

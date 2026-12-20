@@ -19,7 +19,6 @@ Implement a single Linear issue in the current session. This is the non-subagent
 
 Read the issue from Linear via MCP:
 - Title, description, acceptance criteria
-- Labels, priority, assignee
 - Project context and related issues
 
 The issue's **Acceptance Criteria** are the spec. Do NOT read from a plan file — the Linear issue is the source of truth.
@@ -32,12 +31,7 @@ Update the issue status to **In Progress** via Linear MCP.
 
 ### Step 3: Create Branch
 
-Create a branch named after the issue:
-```
-feat/ONE-42-short-description
-fix/ONE-43-crash-on-empty-cart
-chore/ONE-44-upgrade-react
-```
+Create a branch named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
 
 ### Step 4: Execute
 
@@ -45,7 +39,7 @@ Implement the issue:
 1. Follow acceptance criteria as the spec
 2. Use TDD (linear-superpowers:test-driven-development)
 3. Run verifications as you go
-4. Commit with issue ID: `[ONE-42] Add OAuth login flow`
+4. Commit with issue ID: `[CANTRIP-42] Add OAuth login flow`
 
 ### Step 5: Update Issue to Done
 
@@ -55,11 +49,11 @@ Update the issue status to **Done** via Linear MCP.
 
 - **REQUIRED:** Use linear-superpowers:finishing-a-development-branch
 - Follow that skill to verify tests, create PR
-- PR title: `[ONE-42] Issue title`
+- PR title: `[CANTRIP-42] Issue title`
 
 ### After Completion
 
-Let the user know: *"Issue ONE-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
+Let the user know: *"Issue CANTRIP-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
 
 ## Branch and PR Conventions
 
