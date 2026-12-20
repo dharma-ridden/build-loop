@@ -34,7 +34,7 @@ digraph process {
 
     "Haiku: Read Linear issue (title, description, acceptance criteria)" [shape=box];
     "Update issue status to In Progress" [shape=box];
-    "Create branch from issue ID (e.g. feat/ONE-42-add-oauth)" [shape=box];
+    "Create branch from the issue's Linear branch name" [shape=box];
 
     subgraph cluster_implementation {
         label="Implementation";
@@ -54,8 +54,8 @@ digraph process {
     "Use linear-superpowers:finishing-a-development-branch" [shape=box style=filled fillcolor=lightgreen];
 
     "Haiku: Read Linear issue (title, description, acceptance criteria)" -> "Update issue status to In Progress";
-    "Update issue status to In Progress" -> "Create branch from issue ID (e.g. feat/ONE-42-add-oauth)";
-    "Create branch from issue ID (e.g. feat/ONE-42-add-oauth)" -> "Dispatch implementer subagent (./implementer-prompt.md)";
+    "Update issue status to In Progress" -> "Create branch from the issue's Linear branch name";
+    "Create branch from the issue's Linear branch name" -> "Dispatch implementer subagent (./implementer-prompt.md)";
     "Dispatch implementer subagent (./implementer-prompt.md)" -> "Implementer subagent asks questions?";
     "Implementer subagent asks questions?" -> "Answer questions, provide context" [label="yes"];
     "Answer questions, provide context" -> "Dispatch implementer subagent (./implementer-prompt.md)";
@@ -79,7 +79,6 @@ digraph process {
 
 Dispatch a Haiku subagent to read the issue from Linear:
 - Title, description, acceptance criteria
-- Labels, priority, assignee
 - Project context and related issues
 
 The issue's **Acceptance Criteria** are the spec for the implementer. Do NOT read from a plan file — the Linear issue is the source of truth.
@@ -90,12 +89,7 @@ Use a Haiku subagent to update the issue status to **In Progress**.
 
 ### Step 3: Create Branch
 
-Create a branch named after the issue:
-```
-feat/ONE-42-short-description
-fix/ONE-43-crash-on-empty-cart
-chore/ONE-44-upgrade-react
-```
+Create a branch named exactly as the issue's Linear branch name (`gitBranchName`), for example `cantrip-42`.
 
 ### Step 4: Dispatch Implementer
 
@@ -120,11 +114,11 @@ Use a Haiku subagent to update the issue status to **Done**.
 
 Use linear-superpowers:finishing-a-development-branch to create the PR.
 
-Include the issue ID in the PR title: `[ONE-42] Add OAuth login flow`
+Include the issue ID in the PR title: `[CANTRIP-42] Add OAuth login flow`
 
 ### After Completion
 
-Let the user know: *"Issue ONE-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
+Let the user know: *"Issue CANTRIP-42 is done. Use linear-superpowers:linear-cycle to continue working through issues, or linear-superpowers:linear-cowork to pull a single issue."*
 
 ## Model Selection
 

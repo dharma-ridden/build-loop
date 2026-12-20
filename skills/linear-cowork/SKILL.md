@@ -83,16 +83,19 @@ digraph process {
 Dispatch a Haiku subagent to:
 - List existing projects on the team — check if one already covers this work
 - List recent issues — check for duplicates
-- Get team context (team ID, available labels, members)
+- Get team context (team ID, members)
 
 ### Step 3: Create or Select Linear Project
 
-If a matching project exists, use it. Otherwise, create a new project:
-- **Name:** The plan's feature name
-- **Description:** The plan's Goal + Architecture summary
-- **Status:** "Planned" or "In Progress"
+Every issue belongs to a project. If a matching project exists, use it. Otherwise create one:
+- **Name:** succinct and descriptive
+- **Description:** at most two sentences: the problem, then the solution
+- **Status:** Planned
+- No target date
 
-Use a Haiku subagent for the API call.
+A new project also gets a companion `<Name> maintenance` project for issues outside its result.
+
+Use a Haiku subagent for the API calls.
 
 ### Step 4: Preview All Issues
 
@@ -101,24 +104,21 @@ Before creating anything, draft and present ALL issues to the user in a single p
 ```markdown
 ## Linear Project: [Project Name]
 
-### Issue 1: [Feature] Add user authentication
-**Priority:** Medium | **Label:** Feature | **Status:** Todo | **Assignee:** me
+### Issue 1: Add user authentication
+**Status:** Backlog | **Parent:** none
 **Description:**
-## Background
+## Problem Statement
 [From plan task context]
-## Acceptance Criteria
-- [ ] [From plan task steps]
 
 ---
 
-### Issue 2: [Feature] Add session management
+### Issue 2: Add session management
 ...
 ```
 
 **Wait for user approval before creating any issues.** The user may want to:
-- Adjust titles or descriptions
-- Change priorities
-- Remove or combine tasks
+- Adjust titles or problem statements
+- Remove, combine or nest tasks
 - Add additional context
 
 ### Step 5: Create Issues (Per Task)
@@ -126,15 +126,13 @@ Before creating anything, draft and present ALL issues to the user in a single p
 For each approved task, sequentially:
 
 1. **Main model** drafts the issue content:
-   - Title following `[Type] Short description` convention
-   - Description with Background + Acceptance Criteria sections
-   - Acceptance criteria derived from the plan's task steps
-   - Map plan task type to label (Feature/Bug/Improvement)
-   - Priority defaults to Medium (3) unless plan indicates otherwise
+   - A plain title: no type prefix
+   - A Problem Statement from the plan's task context and Goal
+   - No Acceptance Criteria yet: they are written from research, before the issue leaves Backlog
 
 2. **Haiku subagent** creates the issue in Linear:
-   - Set title, description, label, priority, status (Todo), assignee (me)
-   - Add to the project
+   - Set title, description, project and status (Backlog); set a parent if the task is a sub-issue
+   - Set no labels and no priority
    - Return the issue ID
 
 3. Mark the task complete in TodoWrite
@@ -144,46 +142,38 @@ For each approved task, sequentially:
 After all issues are created, present a summary:
 
 ```markdown
-## Created Linear Project: [Name]
+## Created in Linear Project: [Name]
 
-| # | Issue ID | Title | Priority | Label |
-|---|----------|-------|----------|-------|
-| 1 | ONE-42 | [Feature] Add user auth | Medium | Feature |
-| 2 | ONE-43 | [Feature] Add sessions | Medium | Feature |
-| 3 | ONE-44 | [Chore] Set up CI pipeline | Medium | Improvement |
+| # | Issue ID | Title | Parent |
+|---|----------|-------|--------|
+| 1 | CANTRIP-42 | Add user auth | |
+| 2 | CANTRIP-43 | Add sessions | CANTRIP-42 |
 
 Project URL: [link]
 ```
 
 ## Issue Conventions
 
-### Naming Rule
+### Title
 
-All issue titles MUST follow this format:
-
-```
-[Type] Short description
-```
-
-| Type | When to use |
-|------|-------------|
-| `[Feature]` | New functionality |
-| `[Bug]` | Bug fix |
-| `[Chore]` | Maintenance, dependencies, config |
-| `[Refactor]` | Code restructuring without behavior change |
-| `[Docs]` | Documentation changes |
+A plain, descriptive title. No `[Type]` prefix.
 
 ### Description Template
 
-Every issue description MUST include:
+An issue needs a Problem Statement to be created:
 
 ```markdown
-## Background
-[Why this issue exists. What problem it solves. Context from the plan.]
+## Problem Statement
+[What is wrong or missing, and for whom. Context from the plan.]
 
 ## Acceptance Criteria
-- [ ] [Derived from plan task steps — specific, testable]
-- [ ] [Another criterion]
+```
+
+Acceptance Criteria are left empty at creation. They are written from the research findings recorded on the issue, and the issue cannot leave Backlog without them:
+
+```markdown
+## Acceptance Criteria
+- [ ] [Specific, testable]
 ```
 
 ### Mapping Plan Tasks to Issues
@@ -192,38 +182,33 @@ Each plan task becomes one Linear issue. The mapping:
 
 | Plan Element | Issue Field |
 |-------------|-------------|
-| Task name | Title (with `[Type]` prefix) |
-| Task context + plan Goal | Background section |
-| Task steps + verifications | Acceptance Criteria |
-| Task type (new feature, fix, etc.) | Label (Feature/Bug/Improvement) |
-| Plan priority hints | Priority (default Medium) |
+| Task name | Title |
+| Task context + plan Goal | Problem Statement |
+| Task nested under another task | Sub-issue of that task's issue |
 
-### Labels
+### Labels and Priority
 
-| Label | Color | When to use |
-|-------|-------|-------------|
-| Feature | purple | New functionality (`[Feature]` issues) |
-| Bug | red | Bug fixes (`[Bug]` issues) |
-| Improvement | blue | Enhancements, refactors, chores, docs |
+Set neither. Order comes from blocking relations, then manual order.
 
-### Priority
+### Sub-issues
 
-Default to **Medium (3)** unless the plan or user specifies otherwise.
-
-| Value | Level | When to use |
-|-------|-------|-------------|
-| 1 | Urgent | Production down, data loss, security vulnerability |
-| 2 | High | Blocks other work, major user-facing issue |
-| 3 | Medium | Default — standard feature work, normal bugs |
-| 4 | Low | Nice-to-have, minor polish, tech debt |
-
-### Default Assignment
-
-Assign all issues to "me" (the current authenticated user) unless the user specifies otherwise.
+Allowed. Use them when one issue's result is made of several issues, each shipping in its own PR.
 
 ### Status
 
-All new issues default to **Todo**. Do not set to Backlog unless the user requests it.
+All new issues start in the project's **Backlog**. An issue moves to Todo only after research and approved Acceptance Criteria.
+
+### Out-of-scope Work
+
+Work found outside the current issue's result becomes a Backlog issue, with a Problem Statement, in the matching `<Name> maintenance` project.
+
+### Specs and Plans
+
+Specs and plans live on the issue as comments, never as files in the repo.
+
+### Branches and PRs
+
+One issue = one branch = one PR. The branch is the issue's Linear branch name (`gitBranchName`), exactly. The PR title is `[CANTRIP-n] Issue title`.
 
 ## Subagent Strategy
 
@@ -244,11 +229,11 @@ All new issues default to **Todo**. Do not set to Backlog unless the user reques
 
 **Never:**
 - Create issues without user preview and approval
-- Skip the Background or Acceptance Criteria sections
-- Use Backlog status for new issues (use Todo)
+- Skip the Problem Statement
+- Create issues outside Backlog, or with labels or priority
 - Create duplicate issues without checking existing ones first
-- Skip the project creation step when plan has 3+ tasks
-- Guess at team IDs or label IDs — always read from Linear first
+- Create an issue without a project
+- Guess at team or project IDs — always read from Linear first
 - Create all issues in parallel (ordering matters for dependencies)
 
 ## Quick Reference
@@ -256,13 +241,12 @@ All new issues default to **Todo**. Do not set to Backlog unless the user reques
 | Action | Rule |
 |--------|------|
 | Trigger | Have a plan, want issues not code |
-| Issue title | `[Type] Short description` |
-| Issue description | Background + Acceptance Criteria from plan |
-| Assign issue | Default to "me" |
-| Label | Auto-apply: Feature / Bug / Improvement |
-| Priority | Default to Medium (3) |
-| New issue status | Todo |
-| Project | Create if 3+ issues, reuse if exists |
+| Issue title | Plain, no prefix |
+| Issue description | Problem Statement; Acceptance Criteria after research |
+| Labels, priority | None |
+| New issue status | Backlog |
+| Project | Always; reuse if one matches |
+| Sub-issues | Allowed |
 | Preview | Required before creating any issues |
 | Read/write Linear | Haiku subagent |
 | Draft issue content | Main model |
