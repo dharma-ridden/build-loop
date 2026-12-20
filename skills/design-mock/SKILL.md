@@ -12,8 +12,8 @@ Before step 1, read `DESIGN.md` at the repo root. It is the only source of desig
 ## Steps
 
 1. **Shape.** Run `/impeccable shape <page>`. Present the plan: purpose, sections in order, content hierarchy, the one primary action. **Gate 1: the founder approves the plan.**
-2. **Block out.** In Paper, lay out the approved sections as plain Night rectangles with labels, at 1280 wide. No type, no color, no art. Tell the founder to drag and resize them. **Gate 2: the founder says the layout is locked.** From here, regions keep their position and size unless the founder names one to change.
-3. **Fill.** Fill each locked region with DESIGN.md components and real copy. Leave Slots as empty Night. Fix every finding the Impeccable hook reports before moving on.
+2. **Block out.** In Paper, lay out the approved sections as plain rectangles with labels, at 1280 wide. No type, no color, no art. Tell the founder to drag and resize them. **Gate 2: the founder says the layout is locked.** From here, regions keep their position and size unless the founder names one to change.
+3. **Fill.** Fill each locked region with DESIGN.md components and real copy. Leave Slots empty: Bone, with their 1.5px rule. Export the frame to HTML, run `impeccable detect` on it, and fix every finding before moving on.
 4. **Critique.** Run `/impeccable critique <page>`. Fix the top three findings without moving any region. Repeat at most three rounds.
 5. **Audit.** Run `/impeccable audit <page>` at 1440, 768 and 390 wide. Fix what it reports.
 6. **Polish.** Run `/impeccable polish <page>`. Export a screenshot and show it. **Gate 3: the founder approves. The frame is build-ready.**
