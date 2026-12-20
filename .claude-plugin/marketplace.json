@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "linear-superpowers",
-      "description": "Linear integration skills for Claude Code: issue triage, work cycles, plan-to-issue conversion, and project management workflows",
+      "description": "Linear integration skills for Claude Code: work cycles, plan-to-issue conversion, and project management workflows",
       "version": "1.0.0",
       "source": "./",
       "author": {

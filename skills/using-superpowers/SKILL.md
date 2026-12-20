@@ -31,10 +31,6 @@ If CLAUDE.md or AGENTS.md says "don't use TDD" and a skill says "always use TDD,
 
 **In other environments:** Check your platform's documentation for how skills are loaded.
 
-## Platform Adaptation
-
-Skills use Claude Code tool names. Non-CC platforms: see `references/codex-tools.md` for tool equivalents.
-
 # Using Skills
 
 ## The Rule

@@ -1,103 +1,37 @@
-# Linear Superpowers
+# Build loop
 
-Linear Superpowers extends [Superpowers](https://github.com/obra/superpowers) with Linear integration skills for Claude Code. It connects Linear's issue tracking with the Superpowers agentic development workflow — so your coding agent can triage issues, work through prioritized backlogs, and convert implementation plans into tracked Linear projects.
+TrueStrike's Claude Code plugin for planning and building Linear issues. It is a fork of [linear-superpowers](https://github.com/prokizzle/linear-superpowers) at `c859af5`, which extends [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent. Both are MIT licensed; see `LICENSE`.
 
-## What's Different from Superpowers?
-
-This plugin includes all the core Superpowers skills (brainstorming, TDD, subagent-driven development, etc.) plus three Linear-specific skills:
-
-- **linear-triage** — Process the Linear triage queue. Brainstorms each item into a fully spec'd issue with title, background, acceptance criteria, label, and priority. Rejects or merges duplicates.
-
-- **linear-cycle** — Continuous development loop. Pulls the highest-priority fully spec'd Todo issue, executes it, then pulls the next one. Flags incomplete issues for triage instead of blocking.
-
-- **linear-cowork** — Convert implementation plans into Linear projects and issues. Owns the issue-creation workflow and shared conventions that all Linear skills follow.
-
-## How It Works
-
-The Linear skills layer on top of the standard Superpowers workflow:
-
-1. **Triage** → `linear-triage` processes your queue, brainstorming each item into a spec'd issue
-2. **Brainstorm** → Design refinement through questions, saved as a design document
-3. **Plan** → Break work into bite-sized tasks with exact file paths and verification steps
-4. **Create issues** → `linear-cowork` converts the plan into a Linear project with tracked issues
-5. **Execute** → `linear-cycle` pulls issues by priority, executes each one with subagent-driven development
-6. **Review** → Two-stage review per task (spec compliance, then code quality)
-7. **Finish** → Verify tests, merge/PR, clean up
-
-Linear remains the source of truth throughout. Every piece of work flows through a tracked issue.
+The Linear skills are being adapted to TrueStrike's standards in the Build loop project in Linear.
 
 ## Prerequisites
 
-The Linear skills require the [Linear MCP server](https://github.com/linear/linear-mcp) to be installed and authenticated. See `skills/linear-cowork/setup-guide.md` for setup instructions.
+The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowork/setup-guide.md`.
 
-## Installation
+## Skills
 
-Install as a Claude Code plugin:
+### Linear
+- **linear-cycle**: works through Todo issues one after another.
+- **linear-cowork**: turns a plan into Linear issues, and holds the shared issue conventions.
 
-```bash
-/plugin marketplace add prokizzle/linear-superpowers
-/plugin install linear-superpowers@linear-superpowers
-```
+### Development workflow
+- **brainstorming**: questions you to refine a design.
+- **writing-plans**: writes a detailed implementation plan.
+- **executing-plans**: carries out a plan in batches with checkpoints.
+- **subagent-driven-development**: builds with subagents and a two-stage review.
+- **dispatching-parallel-agents**: runs independent subagents at once.
 
-### Verify Installation
-
-Start a new session and ask to "process the triage queue" or "work through my Linear issues." The agent should invoke the relevant Linear skill.
-
-## All Skills
-
-### Linear Integration
-- **linear-triage** — Process triage queue into spec'd issues
-- **linear-cycle** — Continuous issue execution loop
-- **linear-cowork** — Plan-to-issues conversion and shared conventions
-
-### Development Workflow
-- **brainstorming** — Socratic design refinement
-- **writing-plans** — Detailed implementation plans
-- **executing-plans** — Batch execution with checkpoints
-- **subagent-driven-development** — Fast iteration with two-stage review
-- **dispatching-parallel-agents** — Concurrent subagent workflows
-
-### Testing & Debugging
-- **test-driven-development** — RED-GREEN-REFACTOR cycle
-- **systematic-debugging** — 4-phase root cause process
-- **verification-before-completion** — Verify before declaring success
+### Testing and debugging
+- **test-driven-development**: red, green, refactor.
+- **systematic-debugging**: finds the root cause in four phases.
+- **verification-before-completion**: checks the work before calling it done.
 
 ### Collaboration
-- **requesting-code-review** — Pre-review checklist
-- **receiving-code-review** — Responding to feedback
-- **using-git-worktrees** — Parallel development branches
-- **finishing-a-development-branch** — Merge/PR decision workflow
+- **requesting-code-review**: prepares work for review.
+- **receiving-code-review**: responds to review feedback.
+- **using-git-worktrees**: isolates parallel work in git worktrees.
+- **finishing-a-development-branch**: decides how a branch ends: merge, PR or discard.
 
 ### Meta
-- **writing-skills** — Create new skills following best practices
-- **using-superpowers** — Introduction to the skills system
-
-## Philosophy
-
-- **Linear is the source of truth** — All work flows through tracked issues
-- **Test-Driven Development** — Write tests first, always
-- **Systematic over ad-hoc** — Process over guessing
-- **Complexity reduction** — Simplicity as primary goal
-- **Evidence over claims** — Verify before declaring success
-
-## Contributing
-
-1. Fork the repository
-2. Create a branch for your skill
-3. Follow the `writing-skills` skill for creating and testing new skills
-4. Submit a PR
-
-See `skills/writing-skills/SKILL.md` for the complete guide.
-
-## Upstream
-
-This project is built on top of [Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://github.com/obra). If Superpowers has helped you, consider [sponsoring his opensource work](https://github.com/sponsors/obra).
-
-## License
-
-MIT License — see LICENSE file for details
-
-## Support
-
-- **Issues**: https://github.com/prokizzle/linear-superpowers/issues
-- **Upstream Superpowers**: https://github.com/obra/superpowers
+- **using-superpowers**: how to find and use these skills.
+- **writing-skills**: how to write and test new skills.
