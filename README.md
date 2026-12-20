@@ -15,6 +15,8 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 - **linear-cowork**: turns a plan into Linear issues, and holds the shared issue conventions.
 
 ### Development workflow
+- **grill-me** (`/grill-me`, from Matt Pocock's skills): starts a grilling session.
+- **grilling**: interviews you in rounds until every decision in a plan is settled.
 - **brainstorming**: questions you to refine a design.
 - **writing-plans**: writes a detailed implementation plan.
 - **executing-plans**: carries out a plan in batches with checkpoints.
