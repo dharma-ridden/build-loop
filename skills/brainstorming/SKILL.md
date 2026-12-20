@@ -1,88 +1,109 @@
 ---
 name: brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation."
+description: "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. The research stage for a Linear issue in Backlog: grills the founder, researches prior art and docs, recommends spikes, designs, and drafts acceptance criteria until the issue is ready for Todo."
 ---
 
-# Brainstorming Ideas Into Designs
+# Research Stage
 
-Help turn ideas into fully formed designs and specs through natural collaborative dialogue.
-
-Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval.
+Take a Linear issue in Backlog to Todo: grill the founder, research, run approved spikes, design, and write acceptance criteria from the findings.
 
 <HARD-GATE>
-Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
+Do NOT invoke any implementation skill, write any production code, scaffold any project, or take any implementation action until the founder has approved the acceptance criteria and the issue is in Todo. Spikes are the only code allowed, and only once approved. This applies to EVERY issue regardless of perceived simplicity.
 </HARD-GATE>
 
-## Anti-Pattern: "This Is Too Simple To Need A Design"
+## Anti-Pattern: "This Is Too Simple To Need Research"
 
-Every project goes through this process. A todo list, a single-function utility, a config change — all of them. "Simple" projects are where unexamined assumptions cause the most wasted work. The design can be short (a few sentences for truly simple projects), but you MUST present it and get approval.
+Every issue goes through this process. A config change, a one-line fix, a fork of existing code — all of them. "Simple" issues are where unexamined assumptions cause the most wasted work. The findings can be short (a few lines for truly simple issues), but you MUST record them and get the acceptance criteria approved.
 
 ## Checklist
 
 You MUST create a task for each of these items and complete them in order:
 
-1. **Explore project context** — check files, docs, recent commits
-2. **Offer visual companion** (if topic will involve visual questions) — this is its own message, not combined with a clarifying question. See the Visual Companion section below.
-3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
-4. **Propose 2-3 approaches** — with trade-offs and your recommendation
-5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Post the spec** — as a comment on the Linear issue
-7. **Transition to implementation** — invoke writing-plans skill to create implementation plan
+1. **Read the issue** — its Problem Statement, project and relations. If there is no issue, create one in Backlog first (linear-superpowers:linear-cowork)
+2. **Grill** — invoke linear-superpowers:grilling until the founder confirms a shared understanding
+3. **Research** — prior art, primary documentation, secondary documentation
+4. **Recommend spikes** — for founder approval or discussion; run only the approved ones
+5. **Offer visual companion** (if the design will involve visual questions) — its own message. See the Visual Companion section below.
+6. **Propose 2-3 approaches, then present the design** — get approval after each section
+7. **Post findings** — a `## Research` comment on the issue
+8. **Draft acceptance criteria** — the founder approves, then write them into the issue and move it to Todo
 
 ## Process Flow
 
 ```dot
-digraph brainstorming {
-    "Explore project context" [shape=box];
-    "Visual questions ahead?" [shape=diamond];
-    "Offer Visual Companion\n(own message, no other content)" [shape=box];
-    "Ask clarifying questions" [shape=box];
-    "Propose 2-3 approaches" [shape=box];
-    "Present design sections" [shape=box];
-    "User approves design?" [shape=diamond];
-    "Post spec on the issue" [shape=box];
-    "Invoke writing-plans skill" [shape=doublecircle];
+digraph research {
+    "Read the issue" [shape=box];
+    "Grill (linear-superpowers:grilling)" [shape=box];
+    "Research prior art and docs" [shape=box];
+    "Recommend spikes" [shape=box];
+    "Founder approves spikes?" [shape=diamond];
+    "Run approved spikes" [shape=box];
+    "Propose approaches, present design" [shape=box];
+    "Founder approves design?" [shape=diamond];
+    "Post findings on the issue" [shape=box];
+    "Draft acceptance criteria" [shape=box];
+    "Founder approves criteria?" [shape=diamond];
+    "Write criteria into issue, move to Todo" [shape=doublecircle];
 
-    "Explore project context" -> "Visual questions ahead?";
-    "Visual questions ahead?" -> "Offer Visual Companion\n(own message, no other content)" [label="yes"];
-    "Visual questions ahead?" -> "Ask clarifying questions" [label="no"];
-    "Offer Visual Companion\n(own message, no other content)" -> "Ask clarifying questions";
-    "Ask clarifying questions" -> "Propose 2-3 approaches";
-    "Propose 2-3 approaches" -> "Present design sections";
-    "Present design sections" -> "User approves design?";
-    "User approves design?" -> "Present design sections" [label="no, revise"];
-    "User approves design?" -> "Post spec on the issue" [label="yes"];
-    "Post spec on the issue" -> "Invoke writing-plans skill";
+    "Read the issue" -> "Grill (linear-superpowers:grilling)";
+    "Grill (linear-superpowers:grilling)" -> "Research prior art and docs";
+    "Research prior art and docs" -> "Recommend spikes";
+    "Recommend spikes" -> "Founder approves spikes?";
+    "Founder approves spikes?" -> "Run approved spikes" [label="some or all"];
+    "Founder approves spikes?" -> "Propose approaches, present design" [label="none needed"];
+    "Run approved spikes" -> "Propose approaches, present design";
+    "Propose approaches, present design" -> "Founder approves design?";
+    "Founder approves design?" -> "Propose approaches, present design" [label="no, revise"];
+    "Founder approves design?" -> "Post findings on the issue" [label="yes"];
+    "Post findings on the issue" -> "Draft acceptance criteria";
+    "Draft acceptance criteria" -> "Founder approves criteria?";
+    "Founder approves criteria?" -> "Draft acceptance criteria" [label="no, revise"];
+    "Founder approves criteria?" -> "Write criteria into issue, move to Todo" [label="yes"];
 }
 ```
 
-**The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
+**The terminal state is the issue in Todo.** Do NOT invoke writing-plans or any implementation skill from here. Planning and building happen later, from the issue.
 
 ## The Process
 
-**Understanding the idea:**
+**Reading the issue:**
 
-- Check out the current project state first (files, docs, recent commits)
-- Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
-- If the project is too large for a single spec, help the user decompose into sub-projects: what are the independent pieces, how do they relate, what order should they be built? Then brainstorm the first sub-project through the normal design flow. Each sub-project gets its own spec → plan → implementation cycle.
-- For appropriately-scoped projects, ask questions one at a time to refine the idea
-- Prefer multiple choice questions when possible, but open-ended is fine too
-- Only one question per message - if a topic needs more exploration, break it into multiple questions
-- Focus on understanding: purpose, constraints, success criteria
+- Read the issue from Linear: Problem Statement, project, parent, blocking relations, and any earlier comments
+- Check the project's prior-art document, if it has one
+- Before going further, assess scope: if the issue covers several independent results, propose splitting it into sibling issues or sub-issues (linear-superpowers:linear-cowork) and research the first one
+
+**Grilling:**
+
+- Invoke **linear-superpowers:grilling**. It asks in rounds, gives a recommended answer for each question, and looks facts up itself
+- Do not move on until the founder confirms a shared understanding
+
+**Researching:**
+
+- **Prior art:** existing tools, libraries and repos that solve this or part of it. Prefer forking or adapting over building
+- **Primary documentation:** the specs, official docs and source code of what we depend on
+- **Secondary documentation:** articles, issues, discussions and examples
+- Dispatch subagents with fresh context for broad searches; read the sources yourself before relying on them
+- For each source, note what we take and what we reject, with the reason
+- Prior art that spans the whole project goes in one Linear document attached to the project, not on each issue
+
+**Recommending spikes:**
+
+- A spike is throwaway code that answers one question research could not
+- Recommend each spike with the question it answers and what it would change in the design
+- The founder approves, changes or rejects each one. Run only the approved ones
+- Record each spike's result on the issue. Spikes are never merged: the build rewrites what they prove
 
 **Exploring approaches:**
 
-- Propose 2-3 different approaches with trade-offs
-- Present options conversationally with your recommendation and reasoning
+- Propose 2-3 different approaches with trade-offs, grounded in the findings
 - Lead with your recommended option and explain why
 
 **Presenting the design:**
 
-- Once you believe you understand what you're building, present the design
+- Present the design once the approach is chosen
 - Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
 - Ask after each section whether it looks right so far
 - Cover: architecture, components, data flow, error handling, testing
-- Be ready to go back and clarify if something doesn't make sense
 
 **Design for isolation and clarity:**
 
@@ -107,42 +128,48 @@ digraph brainstorming {
 
 ## After the Design
 
-**Documentation:**
+**Findings:**
 
-- Post the validated design (spec) as a comment on the Linear issue, headed `## Spec`
-  - If the work has no issue yet, create one in Backlog first (linear-superpowers:linear-cowork)
-- Use elements-of-style:writing-clearly-and-concisely skill if available
-- Never write it to a file in the repo
+Post a comment on the issue, headed `## Research`, with:
+- **Read:** the sources, with links and versions
+- **Take:** what we use from each, and why
+- **Reject:** what we leave, and why
+- **Spikes:** each approved spike's question and result
+- **Spec:** the approved design
 
-**Spec Review Loop:**
-After posting the spec:
+Use elements-of-style:writing-clearly-and-concisely skill if available. Never write findings or the spec to a file in the repo.
 
-1. Dispatch spec-document-reviewer subagent (see spec-document-reviewer-prompt.md)
+**Review Loop:**
+After posting the findings:
+
+1. Dispatch the spec-document-reviewer subagent (see spec-document-reviewer-prompt.md)
 2. If Issues Found: fix, re-dispatch, repeat until Approved
-3. If loop exceeds 5 iterations, surface to human for guidance
+3. If loop exceeds 5 iterations, surface to the founder for guidance
 
-**Implementation:**
+**Acceptance criteria:**
 
-- Invoke the writing-plans skill to create a detailed implementation plan
-- Do NOT invoke any other skill. writing-plans is the next step.
+- Draft them from the findings: specific and testable, each traceable to something read, decided or proven by a spike
+- Show the draft to the founder. Revise until approved
+- Write the approved criteria into the issue description, under `## Acceptance Criteria`
+- Move the issue to **Todo**. It is now ready to build
 
 ## Key Principles
 
-- **One question at a time** - Don't overwhelm with multiple questions
-- **Multiple choice preferred** - Easier to answer than open-ended when possible
+- **Grill first** - Settle the founder's decisions before researching
+- **Find facts yourself** - Never ask the founder what you can look up
+- **Fork before build** - Prior art first; build only what nothing covers
+- **Spikes need approval** - Recommend them; run only what the founder approves
 - **YAGNI ruthlessly** - Remove unnecessary features from all designs
-- **Explore alternatives** - Always propose 2-3 approaches before settling
-- **Incremental validation** - Present design, get approval before moving on
-- **Be flexible** - Go back and clarify when something doesn't make sense
+- **Criteria come from findings** - Never write acceptance criteria before the research that earns them
 
 ## Visual Companion
 
-A browser-based companion for showing mockups, diagrams, and visual options during brainstorming. Available as a tool — not a mode. Accepting the companion means it's available for questions that benefit from visual treatment; it does NOT mean every question goes through the browser.
+A browser-based companion for showing mockups, diagrams, and visual options during research. Available as a tool — not a mode. Accepting the companion means it's available for questions that benefit from visual treatment; it does NOT mean every question goes through the browser.
 
 **Offering the companion:** When you anticipate that upcoming questions will involve visual content (mockups, layouts, diagrams), offer it once for consent:
 > "Some of what we're working on might be easier to explain if I can show it to you in a web browser. I can put together mockups, diagrams, comparisons, and other visuals as we go. This feature is still new and can be token-intensive. Want to try it? (Requires opening a local URL)"
 
-**This offer MUST be its own message.** Do not combine it with clarifying questions, context summaries, or any other content. The message should contain ONLY the offer above and nothing else. Wait for the user's response before continuing. If they decline, proceed with text-only brainstorming.
+**This offer MUST be its own message.** Do not combine it with clarifying questions, context summaries, or any other content. The message should contain ONLY the offer above and nothing else. Wait for the user's response before continuing. If they decline, proceed with text only.
 
 **Per-question decision:** Even after the user accepts, decide FOR EACH QUESTION whether to use the browser or the terminal. The test: **would the user understand this better by seeing it than reading it?**
 
