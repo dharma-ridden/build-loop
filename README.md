@@ -6,7 +6,11 @@ The Linear skills are being adapted to TrueStrike's standards in the Build loop 
 
 ## Install
 
-Add this repo as a marketplace in the claude.ai organization settings, synced from GitHub, and mark `build-loop` Required. It then loads in the desktop app, local sessions and cloud sessions, and new versions sync when `version` in `.claude-plugin/plugin.json` changes. Skills run as `build-loop:<skill>`.
+On a computer, run `claude plugin marketplace add dharma-ridden/build-loop`, then `claude plugin install build-loop@build-loop --scope user`. To take a new version, run `claude plugin marketplace update build-loop` and `claude plugin update build-loop@build-loop`, then restart. A new version is one where `version` in `.claude-plugin/plugin.json` has changed.
+
+Cloud sessions don't carry plugins installed on a computer. Instead, the cloud environment's setup script runs the same two install commands, so each new session gets the latest version. For TrueStrike, that's the `truestrike` environment.
+
+Skills run as `build-loop:<skill>`.
 
 ## Prerequisites
 
@@ -28,7 +32,7 @@ The Linear skills need the Linear MCP server, signed in. See `skills/linear-cowo
 - **dispatching-parallel-agents**: runs independent subagents at once.
 
 ### Design
-- **design-mock**: takes a page from idea to a build-ready mock in Paper, in six steps with three founder gates. Needs the Paper Desktop plugin, the Impeccable plugin (marketplace `pbakaus/impeccable`, marked Required like this one), and a `DESIGN.md` at the repo root.
+- **design-mock**: takes a page from idea to a build-ready mock in Paper, in six steps with three founder gates. Needs the Paper Desktop plugin, the Impeccable plugin (marketplace `pbakaus/impeccable`, installed the same way as this one), and a `DESIGN.md` at the repo root.
 
 ### Testing and debugging
 - **test-driven-development**: red, green, refactor.
